@@ -3,6 +3,9 @@ Access provides a unified interface for all sorts of objects. Supported types ar
 
 * Object
 * Array
+* URLSearchParams and FormData (when available). Like the native iterators,
+  `size` counts repeated keys. `get` returns the first value and `delete`
+  removes all values for a key.
 * Storage (localStorage, sessionStorage)
 * [@teamawesome/multi-dict](https://www.npmjs.com/package/@teamawesome/multi-dict)
 * [DOMStringMap](https://developer.mozilla.org/en-US/docs/Web/API/DOMStringMap) (dataset)

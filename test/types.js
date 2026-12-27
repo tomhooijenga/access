@@ -33,6 +33,19 @@ module.exports = [
     key2: {},
     factory: () => new Map([['key', 'value']]),
   },
+  ...[
+    typeof URLSearchParams !== 'undefined' && URLSearchParams,
+    typeof FormData !== 'undefined' && FormData,
+  ].filter(Boolean).map((Type) => ({
+    name: Type.name,
+    key1: 'key',
+    key2: 'new_key',
+    factory: () => {
+      const obj = new Type();
+      obj.append('key', 'value');
+      return obj;
+    },
+  })),
   {
     name: 'Storage',
     key1: 'key',

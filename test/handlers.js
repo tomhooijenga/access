@@ -69,3 +69,16 @@ types.forEach(({
     });
   });
 });
+
+types.filter(({ name }) => ['URLSearchParams', 'FormData'].includes(name)).forEach(({ name, factory }) => {
+  it(`${name} counts repeated entries and clears all keys`, () => {
+    const obj = factory();
+    obj.append('key', 'second');
+    obj.append('other', '');
+    access.size(obj).should.equal(3);
+    access.get(obj, 'key').should.equal('value');
+    access.get(obj, 'other').should.equal('');
+    access.clear(obj);
+    access.size(obj).should.equal(0);
+  });
+});

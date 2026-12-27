@@ -10,6 +10,7 @@ require("./handlers/dom-string-map");
 require("./handlers/multi-dict");
 require("./handlers/object");
 require("./handlers/storage");
+require("./handlers/web-params");
 var _access = _interopRequireDefault(require("./access"));
 exports.default = _access.default;
 exports.access = _access.default;
