@@ -52,6 +52,28 @@ wrapped[Symbol.iterator]();
 wrapped.size;
 ```
 
+# Set-like collections
+Use the named `setAccess` export to work with values instead of keys.
+
+```js
+import { setAccess } from '@teamawesome/access';
+
+const tags = ['red', 'blue'];
+setAccess.add(tags, 'red'); // returns tags without adding a duplicate
+setAccess.has(tags, 'blue'); // true
+setAccess.size(tags); // 2
+setAccess.keys(tags); // iterates 'red', 'blue'
+setAccess.values(tags); // same as keys
+setAccess.entries(tags); // iterates ['red', 'red'], ['blue', 'blue']
+setAccess.delete(tags, 'blue'); // true
+setAccess.clear(tags);
+```
+
+These operations support Set, Array and DOMTokenList (for example, an element's
+classList). Arrays count distinct values and deletion removes all matching
+occurrences. Array and token list iterators use a snapshot in insertion order.
+WeakSet supports only add, has and delete. Other operations throw a TypeError.
+
 # Custom types
 Objects that implement the Map interface are supported out of the box. To use your own type with access, you must
 register a handler for it.
