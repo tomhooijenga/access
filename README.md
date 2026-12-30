@@ -52,6 +52,28 @@ wrapped[Symbol.iterator]();
 wrapped.size;
 ```
 
+# Set
+Sets do not implement the Map interface (they use `add` instead of `set` and have no `get`), so they are
+exposed through a separate object that mirrors the native `Set` methods.
+
+```js
+import { set } from '@teamawesome/access'
+
+const values = new Set();
+
+set.add(values, 'value');
+set.has(values, 'value'); // true
+set.delete(values, 'value'); // true
+set.clear(values);
+set.keys(values);
+set.values(values);
+set.entries(values);
+set.size(values);
+set.forEach(values, (value) => { ... });
+```
+
+This works with any Set-like object that implements the `Set` methods.
+
 # Custom types
 Objects that implement the Map interface are supported out of the box. To use your own type with access, you must
 register a handler for it.

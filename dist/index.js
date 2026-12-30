@@ -4,7 +4,7 @@ var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefau
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.wrap = exports.types = exports.default = exports.access = void 0;
+exports.wrap = exports.types = exports.set = exports.default = exports.access = void 0;
 require("./handlers/array");
 require("./handlers/dom-string-map");
 require("./handlers/multi-dict");
@@ -13,6 +13,8 @@ require("./handlers/storage");
 var _access = _interopRequireDefault(require("./access"));
 exports.default = _access.default;
 exports.access = _access.default;
+var _set = _interopRequireDefault(require("./set"));
+exports.set = _set.default;
 var _wrap = _interopRequireDefault(require("./wrap"));
 exports.wrap = _wrap.default;
 var _types = _interopRequireDefault(require("./types"));
